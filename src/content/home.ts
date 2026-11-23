@@ -21,6 +21,7 @@ export const HOME: Record<'ar' | 'en', HomeText> = {
       { q: 'هل الأسعار هنا هي أسعار البيع أم الشراء في المحل؟', a: 'لا هذه ولا تلك: هي قيمة الذهب الخام بسعر السوق العالمي. المحل يبيعك فوقها بهامش ومصنعية وضريبة، ويشتري منك تحتها بخصم. لكل حالة حاسبة: حساب سعر القطعة عند الشراء، وحاسبة بيع الذهب المستعمل عند البيع. وكلتاهما تبدأ من قيمة الذهب الخام التي تعرضها الحاسبة.' },
       { q: 'هل يتغير سعر الذهب في الخليج يوم الجمعة؟', a: 'الأسواق العالمية للذهب تتداول من الاثنين إلى الجمعة بتوقيتها، وتتوقف في عطلة نهاية الأسبوع، فيبقى آخر سعر للأونصة ثابتًا تقريبًا يومي السبت والأحد. المحلات في الخليج تفتح في عطلتها وتعتمد غالبًا آخر سعر، وهو ما تعرضه الحاسبة مع وقته. ويعود السعر إلى الحركة مع افتتاح الأسواق.' },
       { q: 'لماذا لا تذكر الصفحة سعرًا رسميًا للذهب من جهة حكومية؟', a: 'لأن البنوك المركزية في الخليج لا تنشر سعرًا يوميًا للذهب للمستهلكين، بل تنشر أسعار الصرف. ما نأخذه من الجهات الرسمية هو سعر الصرف ونسب الضريبة، وما نأخذه من السوق هو سعر الأونصة. لكل رقم مصدر مكتوب في الصفحة مع رابطه إلى النص الأصلي.' },
+      { q: 'كم سيكون سعر الذهب في 2027؟', a: 'لا يوجد رقم رسمي: السعر يحدده السوق كل يوم، وتوقعات البنوك ليست أرقامًا رسمية. يعرض هذا الموقع السعر المباشر، وقواعد الضريبة السارية، ولم تعلن أي من دول الخليج الست تغييرًا فيها لعام 2027، ثم يضيف من يناير 2027 متوسط عام 2026 من بيانات البنك الدولي.' },
       { q: 'هل يمكنني وضع هذه الحاسبة في موقعي؟', a: 'نعم. صفحة ضع الحاسبة في موقعك تعطيك رمز إطار جاهزًا للنسخ يعرض حاسبة سعر الذهب بالعربية أو الإنجليزية مع رابط المصدر تحتها. الحاسبة تعمل في متصفح الزائر ولا تجمع أي بيانات منه. والاستعمال مجاني بشرط أن يبقى رابط المصدر ظاهرًا تحت الإطار في صفحتك.' },
     ],
     body: (h) => `
@@ -41,6 +42,8 @@ export const HOME: Record<'ar' | 'en', HomeText> = {
 <h2>سعر الذهب في السنوات الأخيرة</h2>
 <p>لمعرفة اتجاه السعر نعتمد على متوسطات البنك الدولي الشهرية، المنشورة برخصة مفتوحة. الجدول التالي يعرض المتوسط السنوي للأونصة وما يقابله لغرام عيار 24 بالريال والدرهم، والتفاصيل شهرًا بشهر في ${h.a('gold-history', 'صفحة سعر الذهب عبر السنوات')}.</p>
 <!--table:annual-->
+<h2>الذهب في 2027: ما المعروف حتى الآن</h2>
+<p>لا تنشر أي جهة سعرًا رسميًا للذهب لعام 2027: السعر يحدده السوق العالمي يومًا بيوم، والحاسبة أعلى الصفحة تعرضه مباشرة. أما الثابت فهو أن النصاب يبقى عشرين مثقالًا من الذهب الخالص، وهو وزن لا يتغير بتغير السنة، وأن ضريبة القيمة المضافة على الذهب تبقى بالنسب المذكورة أعلاه بموجب القوانين المشار إليها، إذ لم تعلن أي من الدول الست نسبة جديدة لعام 2027 حتى تاريخ مراجعتنا. يدخل متوسط عام 2026 في جدول السنوات أعلاه حين ينشر البنك الدولي متوسط شهر ديسمبر 2026 في بداية يناير 2027، ثم تتبعه أشهر 2027 كلما نُشرت.</p>
 <h2>من يحسب هذه الأرقام</h2>
 <p>الموقع تنشره Radif Partners، وهي جهة نشر مستقلة لا تبيع الذهب ولا تتلقى عمولة من أي محل. كل رقم في الموقع يأتي إما من سعر الأونصة الذي نجلبه من ${h.src('goldApi', 'gold-api.com')}، وإما من نص رسمي مذكور بالاسم والرابط. طريقة الحساب كاملة، مع حدودها، في ${h.a('method', 'صفحة طريقة الحساب')}، ومن نحن ولماذا أنشأنا الموقع في ${h.a('about', 'صفحة من نحن')}. ما يميز الموقع عن الصفحة الأولى في نتائج البحث أنه يحسب السعر أمامك الآن وبضريبة بلدك، بدل مقال كُتب قبل أسابيع.</p>`,
   },
@@ -57,6 +60,7 @@ export const HOME: Record<'ar' | 'en', HomeText> = {
       { q: 'Are these the shop buying or selling prices?', a: 'Neither: they are the raw gold value at the world market price. A shop sells above it with a margin, making charge and VAT, and buys below it with a deduction. Each case has its own calculator: the jewellery price calculator for buying, the used gold calculator for selling.' },
       { q: 'Does the gold rate change at the weekend in the Gulf?', a: 'World gold markets trade from Monday to Friday in their own time zones and pause at the weekend, so the last ounce price stays roughly fixed on Saturday and Sunday. Gulf shops open during their weekend and usually use that last price, which the calculator shows with its time.' },
       { q: 'Why is there no official gold price from a government body?', a: 'Gulf central banks do not publish a daily consumer gold price; they publish exchange rates. What we take from official bodies is the exchange rate and the VAT rates; what we take from the market is the ounce price. Every figure has its source written on the page.' },
+      { q: 'What will the gold price be in 2027?', a: 'There is no official figure: the market sets the price every day, and bank forecasts are not official numbers. This site shows the live rate and the VAT rules in force, which none of the six Gulf countries has announced changing for 2027, and from January 2027 it adds the 2026 yearly average from World Bank data.' },
       { q: 'Can I put this calculator on my own website?', a: 'Yes. The embed page gives you ready-to-copy iframe code showing the gold rate calculator in Arabic or English, with a source link under it. The calculator runs in the visitor’s browser and collects no data from them; use is free as long as the source link stays visible.' },
     ],
     body: (h) => `
@@ -77,6 +81,8 @@ export const HOME: Record<'ar' | 'en', HomeText> = {
 <h2>The gold price in recent years</h2>
 <p>For the trend we rely on the World Bank monthly averages, published under an open licence. The table below shows the yearly average ounce and the matching 24K gram in riyals and dirhams; month-by-month detail is on the ${h.a('gold-history', 'gold price history page')}.</p>
 <!--table:annual-->
+<h2>Gold in 2027: what is already known</h2>
+<p>No official body publishes a gold price for 2027: the rate is set by the world market day by day, and the calculator at the top shows it live. What stays fixed is that the nisab remains twenty mithqal of pure gold, a weight that does not change with the year, and that VAT on gold stays at the rates above under the laws cited, none of the six countries having announced a new rate for 2027 as of our review. The 2026 yearly average enters the table above when the World Bank publishes its December 2026 monthly figure at the start of January 2027, and the months of 2027 follow as they are published.</p>
 <h2>Who works out these figures</h2>
 <p>The site is published by Radif Partners, an independent publisher that sells no gold and takes no commission from any shop. Every figure comes either from the ounce price we fetch from ${h.src('goldApi', 'gold-api.com')} or from an official text named and linked on the page. The full method, with its limits, is on the ${h.a('method', 'method page')}, and who we are and why we built the site is on the ${h.a('about', 'about page')}. What sets the site apart from the first search result is that it works the price out in front of you now, with your country’s VAT, instead of an article written weeks ago.</p>`,
   },
