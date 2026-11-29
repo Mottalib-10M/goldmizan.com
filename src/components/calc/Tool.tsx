@@ -66,7 +66,7 @@ function Board({ lang, country = 'SA', karat = 21, mini }: ToolArgs) {
     <Frame mini={mini}
       fields={<>
         <CountrySelect id={`b-c-${k}`} lang={lang} value={c} onChange={setC} />
-        <div className="grid grid-cols-2 gap-x-4"><KaratSelect id={`b-k-${k}`} lang={lang} value={k} onChange={setK} /><NumberField id={`b-g-${k}`} lang={lang} label={T(lang, 'الوزن', 'Weight')} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} /></div>
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><KaratSelect id={`b-k-${k}`} lang={lang} value={k} onChange={setK} /><NumberField id={`b-g-${k}`} lang={lang} label={T(lang, 'الوزن', 'Weight')} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} /></div>
         <SpotLine spot={spot} lang={lang} country={c} />
       </>}
       result={<>
@@ -96,8 +96,8 @@ function Jewel({ lang, country = 'SA', karat = 21, mini }: ToolArgs) {
   return (
     <Frame mini={mini}
       fields={<>
-        <div className="grid grid-cols-2 gap-x-4"><CountrySelect id="j-c" lang={lang} value={c} onChange={(x) => { setC(x); setOwn(0); }} /><KaratSelect id="j-k" lang={lang} value={k} onChange={setK} /></div>
-        <div className="grid grid-cols-2 gap-x-4"><NumberField id="j-g" lang={lang} label={T(lang, 'وزن القطعة', 'Weight of the piece')} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} />
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><CountrySelect id="j-c" lang={lang} value={c} onChange={(x) => { setC(x); setOwn(0); }} /><KaratSelect id="j-k" lang={lang} value={k} onChange={setK} /></div>
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><NumberField id="j-g" lang={lang} label={T(lang, 'وزن القطعة', 'Weight of the piece')} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} />
           <Toggle id="j-mode" label={T(lang, 'طريقة المصنعية', 'Making charge basis')} value={mode} onChange={(v) => setMode(v as MakingMode)} options={[{ value: 'perGram', label: T(lang, 'للغرام', 'Gram') }, { value: 'percent', label: '%' }]} /></div>
         <NumberField id="j-mk" lang={lang} label={mode === 'percent' ? T(lang, 'المصنعية بالنسبة من قيمة الذهب', 'Making charge as % of gold value') : T(lang, 'المصنعية لكل غرام', 'Making charge per gram')} value={mk} onChange={setMk} decimals={2} unit={mode === 'percent' ? '%' : curLabel(C, lang)} max={mode === 'percent' ? 100 : 10000}
           help={T(lang, 'رقم يحدده المحل لكل قطعة؛ اسأل عنه قبل الوزن', 'Set by the shop for each piece; ask before it is weighed')} />
@@ -132,8 +132,8 @@ function Sell({ lang, country = 'SA', karat = 21, mini }: ToolArgs) {
   return (
     <Frame mini={mini}
       fields={<>
-        <div className="grid grid-cols-2 gap-x-4"><CountrySelect id="s-c" lang={lang} value={c} onChange={setC} /><KaratSelect id="s-k" lang={lang} value={k} onChange={setK} /></div>
-        <div className="grid grid-cols-2 gap-x-4"><NumberField id="s-g" lang={lang} label={T(lang, 'الوزن', 'Weight')} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} />
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><CountrySelect id="s-c" lang={lang} value={c} onChange={setC} /><KaratSelect id="s-k" lang={lang} value={k} onChange={setK} /></div>
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><NumberField id="s-g" lang={lang} label={T(lang, 'الوزن', 'Weight')} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} />
           <NumberField id="s-d" lang={lang} label={T(lang, 'خصم المحل', 'Shop deduction')} value={d} onChange={setD} unit="%" decimals={1} max={100} /></div>
         <NumberField id="s-o" lang={lang} label={T(lang, 'السعر الذي عرضه المحل للغرام (اختياري)', 'Price the shop offered per gram (optional)')} value={offer} onChange={setOffer} decimals={2} unit={curLabel(C, lang)} max={100000}
           help={T(lang, 'اكتبه لترى الفرق عن قيمة الذهب الخام', 'Type it to see the gap with the metal value')} />
@@ -164,7 +164,7 @@ function Zakat({ lang, country = 'SA', mini }: ToolArgs) {
     <Frame mini={mini}
       fields={<>
         <CountrySelect id="z-c" lang={lang} value={c} onChange={setC} />
-        <div className="grid grid-cols-2 gap-x-4">{KARATS.map((k) => <NumberField key={k} id={`z-${k}`} lang={lang} label={T(lang, `غرامات عيار ${k}`, `Grams of ${k}K`)} value={q[k]} onChange={set(k)} unit={T(lang, 'غ', 'g')} decimals={2} max={1000000} />)}</div>
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2">{KARATS.map((k) => <NumberField key={k} id={`z-${k}`} lang={lang} label={T(lang, `غرامات عيار ${k}`, `Grams of ${k}K`)} value={q[k]} onChange={set(k)} unit={T(lang, 'غ', 'g')} decimals={2} max={1000000} />)}</div>
         <NumberField id="z-n" lang={lang} label={T(lang, 'النصاب بالغرام (ذهب خالص)', 'Nisab in grams of pure gold')} value={nisab} onChange={setNisab} unit={T(lang, 'غ', 'g')} decimals={2} max={1000}
           help={T(lang, `عشرون مثقالًا؛ الشائع ${formatNumber(P.zakat.nisabGramsCommon, 0, lang)} غرامًا، وغيّره إن اعتمدت تقديرًا آخر`, `20 mithqal; ${formatNumber(P.zakat.nisabGramsCommon, 0, lang)} g is the usual conversion, change it if you follow another`)} />
         <SpotLine spot={spot} lang={lang} country={c} />
@@ -219,8 +219,8 @@ function Units({ lang, country = 'AE', mini }: ToolArgs) {
   return (
     <Frame mini={mini}
       fields={<>
-        <div className="grid grid-cols-2 gap-x-4"><CountrySelect id="u-c" lang={lang} value={c} onChange={setC} /><KaratSelect id="u-k" lang={lang} value={k} onChange={setK} /></div>
-        <div className="grid grid-cols-2 gap-x-4"><NumberField id="u-q" lang={lang} label={T(lang, 'الكمية', 'Quantity')} value={qty} onChange={setQty} decimals={3} max={100000} />
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><CountrySelect id="u-c" lang={lang} value={c} onChange={setC} /><KaratSelect id="u-k" lang={lang} value={k} onChange={setK} /></div>
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><NumberField id="u-q" lang={lang} label={T(lang, 'الكمية', 'Quantity')} value={qty} onChange={setQty} decimals={3} max={100000} />
           <SelectField id="u-u" label={T(lang, 'الوحدة', 'Unit')} value={unit} onChange={(v) => setUnit(v as typeof unit)} options={[{ value: 'oz', label: T(lang, 'أونصة', 'Troy ounce') }, { value: 'kg', label: T(lang, 'كيلوغرام', 'Kilogram') }, { value: 'tola', label: T(lang, 'تولة', 'Tola') }, { value: 'g', label: T(lang, 'غرام', 'Gram') }]} /></div>
         <SpotLine spot={spot} lang={lang} country={c} />
       </>}
@@ -252,7 +252,7 @@ function Compare({ lang, karat = 21, mini }: ToolArgs) {
   return (
     <Frame mini={mini}
       fields={<>
-        <div className="grid grid-cols-2 gap-x-4"><KaratSelect id="cmp-k" lang={lang} value={k} onChange={setK} /><NumberField id="cmp-g" lang={lang} label={T(lang, 'الوزن', 'Weight')} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} /></div>
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><KaratSelect id="cmp-k" lang={lang} value={k} onChange={setK} /><NumberField id="cmp-g" lang={lang} label={T(lang, 'الوزن', 'Weight')} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} /></div>
         <NumberField id="cmp-m" lang={lang} label={T(lang, 'المصنعية بالنسبة من قيمة الذهب', 'Making charge as % of gold value')} value={mk} onChange={setMk} unit="%" decimals={1} max={100}
           help={T(lang, 'نسبة واحدة في كل البلدان لتظهر أثر الضريبة وحدها', 'One rate everywhere, so only VAT makes the difference')} />
         <SpotLine spot={spot} lang={lang} />
@@ -279,8 +279,8 @@ function Swap({ lang, country = 'SA', mini }: ToolArgs) {
   return (
     <Frame mini={mini}
       fields={<>
-        <div className="grid grid-cols-2 gap-x-4"><NumberField id="w-g" lang={lang} label={T(lang, 'الوزن', 'Weight')} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} /><CountrySelect id="w-c" lang={lang} value={c} onChange={setC} /></div>
-        <div className="grid grid-cols-2 gap-x-4"><KaratSelect id="w-f" lang={lang} value={from} onChange={setFrom} label={T(lang, 'من عيار', 'From karat')} /><KaratSelect id="w-t" lang={lang} value={to} onChange={setTo} label={T(lang, 'إلى عيار', 'To karat')} /></div>
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><NumberField id="w-g" lang={lang} label={T(lang, 'الوزن', 'Weight')} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} /><CountrySelect id="w-c" lang={lang} value={c} onChange={setC} /></div>
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><KaratSelect id="w-f" lang={lang} value={from} onChange={setFrom} label={T(lang, 'من عيار', 'From karat')} /><KaratSelect id="w-t" lang={lang} value={to} onChange={setTo} label={T(lang, 'إلى عيار', 'To karat')} /></div>
       </>}
       result={<>
         <Big label={T(lang, `ما يعادلها من عيار ${to}`, `Equivalent weight in ${to}K`)} value={`${formatNumber(out, 3, lang)} ${T(lang, 'غرام', 'g')}`} sub={T(lang, 'الكمية نفسها من الذهب الخالص', 'Same amount of pure gold')} />
@@ -308,8 +308,8 @@ function Spread({ lang, country = 'SA', karat = 21, mini }: ToolArgs) {
   return (
     <Frame mini={mini}
       fields={<>
-        <div className="grid grid-cols-2 gap-x-4"><CountrySelect id="sp-c" lang={lang} value={c} onChange={setC} /><KaratSelect id="sp-k" lang={lang} value={k} onChange={setK} /></div>
-        <div className="grid grid-cols-2 gap-x-4"><NumberField id="sp-g" lang={lang} label={T(lang, 'الوزن', 'Weight')} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} />
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><CountrySelect id="sp-c" lang={lang} value={c} onChange={setC} /><KaratSelect id="sp-k" lang={lang} value={k} onChange={setK} /></div>
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><NumberField id="sp-g" lang={lang} label={T(lang, 'الوزن', 'Weight')} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} />
           <NumberField id="sp-m" lang={lang} label={T(lang, 'المصنعية للغرام', 'Making per gram')} value={mk} onChange={setMk} unit={curLabel(C, lang)} decimals={2} max={10000} /></div>
         <NumberField id="sp-d" lang={lang} label={T(lang, 'خصم المحل عند البيع', 'Shop deduction on resale')} value={d} onChange={setD} unit="%" decimals={1} max={100} />
         <SpotLine spot={spot} lang={lang} country={c} />
@@ -342,7 +342,7 @@ function History({ lang, country = 'SA', mini }: ToolArgs) {
   return (
     <Frame mini={mini}
       fields={<>
-        <div className="grid grid-cols-2 gap-x-4"><CountrySelect id="h-c" lang={lang} value={c} onChange={setC} /><SelectField id="h-m" label={T(lang, 'شهر الشراء', 'Month of purchase')} value={m} onChange={setM} options={opts} /></div>
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><CountrySelect id="h-c" lang={lang} value={c} onChange={setC} /><SelectField id="h-m" label={T(lang, 'شهر الشراء', 'Month of purchase')} value={m} onChange={setM} options={opts} /></div>
         <NumberField id="h-a" lang={lang} label={T(lang, 'المبلغ المستثمر في ذهب عيار 24', 'Amount put into 24K gold')} value={amount} onChange={setAmount} unit={curLabel(C, lang)} max={100000000}
           help={T(lang, 'بمتوسط سعر الشهر من البنك الدولي، دون مصنعية', 'At the World Bank monthly average, no making charge')} />
         <SpotLine spot={spot} lang={lang} country={c} />
@@ -374,9 +374,9 @@ function Bar({ lang, country = 'AE', mini }: ToolArgs) {
   return (
     <Frame mini={mini}
       fields={<>
-        <div className="grid grid-cols-2 gap-x-4"><CountrySelect id="bar-c" lang={lang} value={c} onChange={setC} />
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><CountrySelect id="bar-c" lang={lang} value={c} onChange={setC} />
           <SelectField id="bar-w" label={T(lang, 'وزن السبيكة', 'Bar weight')} value={String(w)} onChange={(v) => setW(Number(v))} options={BARS.map((b) => ({ value: String(b), label: b === 1000 ? T(lang, '1 كيلوغرام', '1 kg') : T(lang, `${b} غرام`, `${b} g`) }))} /></div>
-        <div className="grid grid-cols-2 gap-x-4"><NumberField id="bar-p" lang={lang} label={T(lang, 'علاوة البائع فوق السعر', 'Seller premium over spot')} value={prem} onChange={setPrem} unit="%" decimals={2} max={100} />
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><NumberField id="bar-p" lang={lang} label={T(lang, 'علاوة البائع فوق السعر', 'Seller premium over spot')} value={prem} onChange={setPrem} unit="%" decimals={2} max={100} />
           <Toggle id="bar-f" label={T(lang, 'البائع هو المصفاة أو المنتج؟', 'Seller is the refiner or producer?')} value={first} onChange={setFirst} options={[{ value: 'no', label: T(lang, 'لا', 'No') }, { value: 'yes', label: T(lang, 'نعم', 'Yes') }]} /></div>
         <SpotLine spot={spot} lang={lang} country={c} />
       </>}
@@ -408,8 +408,8 @@ function Making({ lang, country = 'SA', karat = 21, mini }: ToolArgs) {
   return (
     <Frame mini={mini}
       fields={<>
-        <div className="grid grid-cols-2 gap-x-4"><CountrySelect id="mk-c" lang={lang} value={c} onChange={setC} /><NumberField id="mk-g" lang={lang} label={T(lang, `وزن قطعة عيار ${karat}`, `Weight of a ${karat}K piece`)} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} /></div>
-        <div className="grid grid-cols-2 gap-x-4"><NumberField id="mk-a" lang={lang} label={T(lang, 'عرض أ: للغرام', 'Offer A: per gram')} value={pg} onChange={setPg} unit={curLabel(C, lang)} decimals={2} max={10000} />
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><CountrySelect id="mk-c" lang={lang} value={c} onChange={setC} /><NumberField id="mk-g" lang={lang} label={T(lang, `وزن قطعة عيار ${karat}`, `Weight of a ${karat}K piece`)} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} /></div>
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><NumberField id="mk-a" lang={lang} label={T(lang, 'عرض أ: للغرام', 'Offer A: per gram')} value={pg} onChange={setPg} unit={curLabel(C, lang)} decimals={2} max={10000} />
           <NumberField id="mk-b" lang={lang} label={T(lang, 'عرض ب: نسبة', 'Offer B: percentage')} value={pc} onChange={setPc} unit="%" decimals={1} max={100} /></div>
         <SpotLine spot={spot} lang={lang} country={c} />
       </>}
@@ -438,7 +438,7 @@ function Vat({ lang, country = 'SA', karat = 21, mini }: ToolArgs) {
   return (
     <Frame mini={mini}
       fields={<>
-        <div className="grid grid-cols-2 gap-x-4"><NumberField id="v-g" lang={lang} label={T(lang, 'الوزن', 'Weight')} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} /><KaratSelect id="v-k" lang={lang} value={k} onChange={setK} /></div>
+        <div className="grid gap-x-4 max-sm:gap-y-4 sm:grid-cols-2"><NumberField id="v-g" lang={lang} label={T(lang, 'الوزن', 'Weight')} value={g} onChange={setG} unit={T(lang, 'غرام', 'g')} decimals={2} max={100000} /><KaratSelect id="v-k" lang={lang} value={k} onChange={setK} /></div>
         <NumberField id="v-m" lang={lang} label={T(lang, 'المصنعية للغرام', 'Making per gram')} value={mk} onChange={setMk} unit={curLabel(C, lang)} decimals={2} max={10000} />
         <SpotLine spot={spot} lang={lang} country={c} />
       </>}
