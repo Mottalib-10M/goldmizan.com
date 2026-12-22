@@ -5,7 +5,7 @@
  * Convention du marché du Golfe : le prix d'un gramme de k carats = prix du gramme de 24 × k / 24.
  * Le prix du gramme de 24 = cours de l'once (USD) ÷ grammes par once troy × taux de la devise.
  */
-import { P, type Karat, type Country } from './params';
+import { P, KARATS, type Karat, type Country } from './params';
 
 export const OZ = P.units.troyOunceGrams;
 
@@ -82,6 +82,9 @@ export function roundTrip(buyTotal: number, sellPayout: number): { loss: number;
   const loss = buyTotal - sellPayout;
   return { loss, lossRate: buyTotal > 0 ? loss / buyTotal : 0 };
 }
+
+/** Saisie de départ du calcul de zakat : tout à 0, on ne compte que ce que le visiteur a tapé. */
+export const ZAKAT_START: Record<number, number> = Object.fromEntries(KARATS.map((k) => [k, 0]));
 
 /** Zakat de l'or : métal fin (24 équivalent) comparé au nisab ; 2,5 % de la valeur si atteint. */
 export function zakat(holdings: Array<{ grams: number; k: number }>, price24: number, nisabGrams: number): { fine: number; reached: boolean; value: number; due: number; dueGrams: number } {

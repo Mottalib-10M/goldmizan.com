@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { gram24, gramKarat, karatTable, jewelleryPrice, vatFor, buyback, zakat, touristRefund, toGrams, karatSwap, boardPremium, OZ } from '../src/lib/engine/gold';
+import { gram24, gramKarat, karatTable, jewelleryPrice, vatFor, buyback, zakat, touristRefund, toGrams, karatSwap, boardPremium, OZ, ZAKAT_START } from '../src/lib/engine/gold';
 import { P } from '../src/lib/engine/params';
 
 describe('paramètres relus sur les sources officielles (2026-10-13)', () => {
@@ -67,6 +67,11 @@ describe('revente, zakat, touristes, unités', () => {
   it('zakat : 100 g de 21 = 87,5 g de 24 ≥ 85 → 2,1875 g', () => {
     const z = zakat([{ grams: 100, k: 21 }], 500, 85);
     expect(z.fine).toBeCloseTo(87.5, 6); expect(z.reached).toBe(true); expect(z.dueGrams).toBeCloseTo(2.1875, 6); expect(z.due).toBeCloseTo(1093.75, 6);
+  });
+  it('zakat : rien de prérempli, 150 g de 21 seuls = 131,25 g fin (pas +20 g de 18)', () => {
+    const q = { ...ZAKAT_START, 21: 150 };
+    expect(Object.values(ZAKAT_START).every((v) => v === 0)).toBe(true);
+    expect(zakat(Object.entries(q).map(([k, grams]) => ({ grams, k: +k })), 500, 85).fine).toBeCloseTo(131.25, 6);
   });
   it('zakat sous le nisab', () => expect(zakat([{ grams: 90, k: 21 }], 500, 85).due).toBe(0));
   it('touristes EAU : 1 050 AED TTC → TVA 50, frais 6,5 + 4,8, remboursement 38,7', () => {

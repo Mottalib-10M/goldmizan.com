@@ -8,7 +8,7 @@ import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import Toggle from '../ui/Toggle';
 import { useSpot } from '../../lib/live';
-import { gram24, gramKarat, karatTable, jewelleryPrice, vatFor, buyback, zakat, touristRefund, toGrams, karatSwap, roundTrip, type MakingMode } from '../../lib/engine/gold';
+import { gram24, gramKarat, karatTable, jewelleryPrice, vatFor, buyback, zakat, touristRefund, toGrams, karatSwap, roundTrip, ZAKAT_START, type MakingMode } from '../../lib/engine/gold';
 import { P, COUNTRIES, KARATS, type Country } from '../../lib/engine/params';
 import { money, gramMoney, formatNumber, formatPercent, curLabel } from '../../lib/format';
 import { readParams, num, str, updateURL } from '../../lib/url-state';
@@ -154,7 +154,7 @@ function Sell({ lang, country = 'SA', karat = 21, mini }: ToolArgs) {
 /* ---------- Zakat ---------- */
 function Zakat({ lang, country = 'SA', mini }: ToolArgs) {
   const [c, setC] = useState<Country>(country);
-  const [q, setQ] = useState<Record<number, number>>({ 24: 0, 22: 0, 21: 100, 18: 20 });
+  const [q, setQ] = useState<Record<number, number>>(ZAKAT_START);
   const [nisab, setNisab] = useState(P.zakat.nisabGramsCommon);
   const { spot, price24 } = usePrice24(c, 0);
   const z = zakat(KARATS.map((k) => ({ grams: q[k], k })), price24, nisab);
